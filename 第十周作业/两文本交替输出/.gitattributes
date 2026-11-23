@@ -1,8 +1,8 @@
-# 本目录的换行必须可复现：shell 脚本用 LF，批处理与 Windows 文本用 CRLF
+# 本目录的换行必须可复现：shell 脚本用 LF；批处理与 Windows 文本按原字节保存 CRLF
 *.sh  text eol=lf
-*.bat text eol=crlf
 *.md  text eol=lf
-data/*.txt     text eol=lf
-data/win/*.txt text eol=crlf
+data/*.txt text eol=lf
+*.bat          -text
+data/win/*.txt -text
 *.png binary
 *.pdf binary
