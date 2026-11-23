@@ -107,3 +107,9 @@
 - 文件：`第九周作业/` 下四个实验目录，每个含同名 Markdown 与 PDF（16、8、7、5 页）、`code/` 源码与 `screenshots/` 截图：`实验1-用fork-exec-wait实现Shell/`（`myshell.c`，2 张截图）、`实验2-wait与waitpid返回值分析/`（`wait_status.c`，2 张）、`实验3-cp功能实现/`（`mycp.c`，2 张）、`实验4-mywho实现/`（`mywho.c` 与测试辅助 `utmp_seed.c`，1 张）。
 - 主题：fork/exec/wait 三段式 Shell 并扩展到信号、管道与重定向；wait/waitpid 的返回值与 status 逐位解析；cp 的功能拆解、`man -k` 反查系统调用与实现；用 utmp 接口实现与 who 格式一致的 mywho。
 - 记录：四个实验按“实验N-主题/”分子目录，各带源码与截图，相对路径逐份校验。Shell 报告以完整源码开篇（394 行，与 `code/myshell.c` 逐字一致），补入信号、管道、重定向三处实现与 strace 证据；wait 报告用六个用例（正常退出、255、SIGTERM、SIGSEGV 带 core、SIGSTOP 停止、无子进程 ECHILD）区分 bit[6:0]、bit[7]、bit[15:8] 与停止状态的另一套编码；cp 报告先用 `man -k` 确认内核没有“复制整个文件”的调用，再由伪代码推进到实现，并记录同文件截断、目录双斜杠、短写与 EINTR、`umask` 等实际问题；mywho 报告把 who 的列宽与 `%Y-%m-%d %H:%M` 时间格式反推成表格，用 `diff` 与 `who`、`who -H` 逐字节比对，WSL 缺少 utmp 且 `login`/`su` 均不写 utmp 的三组实测单独成节，测试记录标明为测试数据。截图全部来自 Xvfb 虚拟显示上的真实 xterm 交互（xdotool 键入、import 抓窗口），未由日志渲染；四份 PDF 逐页检查中文、代码换行、表格与截图，图与图注同页，页脚居中页码。skill 新增“Screenshot provenance for system-call labs”一节，规定真实截图必须来自终端仿真器、禁止由日志渲染，并说明环境替代方案与逐字节比对要求。
+
+## v19.0 — 2026-11-23
+
+- 文件：`第十周作业/两文本交替输出/` 下的 `20262822-姚翔-两文本交替输出.md`、同名 PDF（10 页）、`interleave.sh`、`interleave.bat`、`data/` 与 `data/win/` 样本文本、`tools/` 三个辅助脚本，以及 `img/` 六张真实终端截图。
+- 主题：两个行数未知、长度可不相等的文本文件按行交替输出；Linux 端用 awk 的两条 `getline < file` 流，Windows 端用 `for /f` 推进文本1、`set /p <&4` 逐行推进文本2，两边都是单遍扫描、O(1) 内存、零临时文件。
+- 记录：按用户要求把源代码放在正文最前，其后才展开平台约束与实现分析；四类场景（正常 6/4 行、50 万行 × 2、单空、双空）各配一张真实截图，两种实现以 `diff --strip-trailing-cr` 互校，50 万行 × 2 两侧输出各 100 万行且逐行相同；对比了 `paste -d'\n'`（不等长时多出两行空行）、纯 bash `read`（慢约 20 倍）与 `goto` 循环版批处理（10 万行 × 2 实测 122.59 s，改 `for /f` 后 11.73 s）。把 `real` 远高于 `user + sys` 归因于 `/mnt/c` 的 9p 挂载，并在 ext4 上复测为 0.206 s。三处实测踩坑写入正文：`set /p` 只认 CR 故批处理必须配 CRLF、`.bat` 里的 UTF-8 中文注释会破坏 cmd 的行解析（注释改为 ASCII）、在 `for /f` 循环内提前 `goto` 会丢掉剩余行。skill 新增“跨平台 shell 与批处理报告”“Windows 批处理要点”两节，并把截图来源一节扩展到 WSLg `:0` 上的真实窗口抓取（`allowSendEvents`、`xdotool type --window`、`xwininfo` 取窗口号）。
