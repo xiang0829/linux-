@@ -1,6 +1,8 @@
 ---
 name: markdown-submission-history
 description: Prepare and submit Markdown coursework while preserving a concise, repository-visible record of each new .md submission. Use when adding or revising Markdown assignment files in this project.
+metadata:
+  version: "20.0"
 ---
 
 # Markdown Submission History
@@ -75,6 +77,14 @@ When wide screen-capture composites make terminal text unreadable at page width,
 ## Screenshot provenance for system-call labs
 
 When the assignment demands genuine run screenshots, never render terminal text into an image from a captured log: the figure must come from a terminal emulator that actually displayed the session. Capture real keystroke-driven sessions in a real `xterm`: on a hidden virtual display (`Xvfb`, grabbed with `import -window`) so nothing appears on the user's desktop, or on WSLg's `:0` when the user asks for the window to pop up on their own screen. Under WSLg add `-xrm "XTerm*allowSendEvents: true"` and send keys to the window rather than to the focus (`xdotool type --window "$WID"`, because no window manager grants input focus), and take the window id from `xwininfo -root -tree` since `xdotool search` finds nothing under Weston. Drive the session as the ordinary user, keep the shell prompt identical to the user's own, and crop only the empty area below the last line. Where the environment cannot supply the data a command needs, state the substitution in its own subsection and label any seeded fixtures as test data — for example WSL has no `utmp`, so `who` prints nothing until records are written; explain that `login` and `sshd` perform that step on a real system instead of implying a live login on the test box. Pair every claimed format match with a byte-level check such as `diff` between the system tool and the reimplementation, and quote the decisive output in the body.
+
+## Independent reports and WSL driver labs
+
+When one week contains several independent assignments, give each its own Markdown and PDF pair and keep its linked attachments in that report's directory. Follow the user's assignment boundaries even when one report contains several examples. For textbook notes, record the edition, chapter and printed page range. Identify the PDF page range as well when a scan uses different numbering. Describe electronic note images as electronic, with the Cornell cue, notes and summary areas visible.
+
+For an external module in WSL2, record the complete `uname -r` value, including any local suffix. If the default build directory is absent, use an available matching kernel build tree and explain how the match was checked. When module versioning is enabled, check that the tree provides the relevant `Module.symvers`. Tie each claim to actual build output, registration, user-space I/O or cleanup. Record the dynamically assigned device number from the run and describe material differences between the textbook implementation and the code compiled for that kernel.
+
+When full-screen captures and a student identifier are required, show the identifier in the real terminal before running the commands. On Xvfb, let the terminal fill the display, capture the root window and verify that each original PNG matches the framebuffer dimensions. Keep the complete frame when embedding the image. Quote decisive lines in the report so the evidence is readable at print size. For a memory-backed character device, use an actual read-back comparison and record the observed byte count and cleanup checks.
 
 ## Cross-platform shell and batch reports
 
