@@ -2,7 +2,7 @@
 name: markdown-submission-history
 description: Prepare and submit Markdown coursework while preserving a concise, repository-visible record of each new .md submission. Use when adding or revising Markdown assignment files in this project.
 metadata:
-  version: "21.0"
+  version: "22.0"
 ---
 
 # Markdown Submission History
@@ -99,3 +99,13 @@ Test every case the task lists (normal, very large, one file empty, both empty) 
 ## Chapter-only weeks and report reorganization
 
 When a week has no experiment or video, state that explicitly in the header and build the report from the textbook chapter alone; do not invent a lab section or viewing record. When previously submitted standalone reports are reorganized into weekly folders, use `git mv` to keep history, preserve each report's internal relative assets, update every cross-report index and audit link, and remove the obsolete aggregator README. For a long index table that would otherwise split after only a few rows, place an invisible `<!-- pagebreak -->` marker before its section and convert it to a forced page break in the PDF export; keep small tables unbreakable and allow only long tables to split with a repeated header.
+
+## Buffer-overflow and memory-safety labs
+
+For a stack-overflow (or similar memory-corruption) assignment, lead with the operational sequence — setup, compile flags, debugger-derived addresses, payload layout, run result — and keep a separate section for problems, each written as 现象 / 原因 / 处理 / 验证. Put the frame layout in a table (buffer start, saved frame pointer, return slot, offset relative to the buffer) and state that the buffer's stack footprint differs from its declared size when alignment applies, so the return slot offset must be measured rather than inferred from the declaration.
+
+Never present a debugger address as the run-time address: gdb adds its own environment, so the real stack can sit kilobytes away. Record how the run-time address was actually obtained (address scan over a range, oversized NOP sled, or an address printed by the program), and keep the scanned value visibly separate from the gdb value in prose and in tables.
+
+For privilege escalation, treat the setuid bit and the file owner as two separate conditions: `chmod u+s` leaves euid equal to ruid when the owner is the invoking user, and `chown` clears the setuid bit, so the order is chown first, then chmod. Explain the shell's privilege drop (`/bin/sh` pointing at bash) as a defense distinct from ASLR, and give each its own contrast experiment with the observed return code or uid output.
+
+When the environment's default shell is not bash (for example `/bin/sh` already linked to zsh), bracketed paste can collapse a multi-line paste into one command; record the remedy that actually worked for that shell instead of the bash-only `bind` command. A shell spawned by shellcode inherits only the target process's environment, so missing `PATH` or `TERM` must be repaired before further commands run, and the report should not read those failures as attack failures.
