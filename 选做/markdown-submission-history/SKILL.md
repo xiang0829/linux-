@@ -2,7 +2,7 @@
 name: markdown-submission-history
 description: Prepare and submit Markdown coursework while preserving a concise, repository-visible record of each new .md submission. Use when adding or revising Markdown assignment files in this project.
 metadata:
-  version: "20.0"
+  version: "21.0"
 ---
 
 # Markdown Submission History
@@ -95,3 +95,7 @@ Test every case the task lists (normal, very large, one file empty, both empty) 
 ## Windows batch specifics
 
 `set /p` ends a line at CR, so a LF-only file is swallowed whole into one variable: require CRLF input, or say plainly which copy is under test. `cmd` parses a `.bat` in the OEM code page, so UTF-8 Chinese `rem` comments desynchronise the byte stream and the tail of a comment is executed as a command — keep batch comments ASCII and explain the cause when a reader would otherwise expect Chinese. A `goto` out of a `for /f` body discards the remaining iterations, so the loop must not break early when the second file runs out. Record the approach's boundary conditions as scope rather than as defects: `for /f` skips blank and `;`-prefixed lines, `if defined` cannot separate an empty line from EOF, and delayed expansion eats `!`. When no Windows console can be captured in the automation environment, run the `.bat` through `cmd.exe` inside the captured terminal session and say so in the caption instead of implying a native console grab.
+
+## Chapter-only weeks and report reorganization
+
+When a week has no experiment or video, state that explicitly in the header and build the report from the textbook chapter alone; do not invent a lab section or viewing record. When previously submitted standalone reports are reorganized into weekly folders, use `git mv` to keep history, preserve each report's internal relative assets, update every cross-report index and audit link, and remove the obsolete aggregator README. For a long index table that would otherwise split after only a few rows, place an invisible `<!-- pagebreak -->` marker before its section and convert it to a forced page break in the PDF export; keep small tables unbreakable and allow only long tables to split with a repeated header.
